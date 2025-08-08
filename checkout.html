@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <style>
+        /* Additional checkout styles can be added here */
+        #product-image {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 10px;
+        }
+
+        .cart-item-image {
+            max-width: 50px;
+            height: auto;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Your eCommerce Store</h1>
+        <nav>
+            <ul>
+                <li><a href="com.html">Home</a></li>
+                <li><a href="#">Shop</a></li>
+                <li><a href="checkout.html">Cart</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Shopping Cart</h2>
+        <ul id="cart-items">
+            <!-- Cart items will be displayed here dynamically using JavaScript -->
+        </ul>
+
+        <div>
+            <p>Tax (18%): $<span id="tax">0.00</span></p>
+            <h2>Total: $<span id="total">0.00</span></h2>
+        </div>
+
+        <a href="payment.html" id="checkout-btn">Proceed to Payment</a>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Your eCommerce Store. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Retrieve the selected product from sessionStorage
+        const selectedProduct = JSON.parse(sessionStorage.getItem('selectedProduct'));
+
+        // Display the selected product on the checkout page
+        if (selectedProduct) {
+            const productImage = document.getElementById('product-image');
+            productImage.src = selectedProduct.image;
+
+            const cartItemsContainer = document.getElementById('cart-items');
+            const totalSpan = document.getElementById('total');
+            const taxSpan = document.getElementById('tax');
+
+            const listItem = document.createElement('li');
+            listItem.innerHTML = `
+                <img src="${selectedProduct.image}" alt="${selectedProduct.name}" class="cart-item-image">
+                <span>${selectedProduct.name} - $${selectedProduct.price.toFixed(2)} x 1</span>
+            `;
+            cartItemsContainer.appendChild(listItem);
+
+            const taxAmount = (selectedProduct.price * 0.18).toFixed(2);
+            taxSpan.textContent = taxAmount;
+
+            const totalAmount = (selectedProduct.price + parseFloat(taxAmount)).toFixed(2);
+            totalSpan.textContent = totalAmount;
+        }
+    </script>
+</body>
+
+</html>
